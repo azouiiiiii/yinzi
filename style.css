@@ -1,0 +1,172 @@
+/* style.css */
+
+/* 基础样式 (保持不变) */
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+.page {
+    width: 100%;
+    height: 100vh;
+}
+
+/* ⭐ 页面1：全屏布局 (使用 Flexbox 分裂) */
+#page1 {
+    background: white;
+    /* 上下白色填充的核心背景色 */
+    display: flex;
+    /* 让内部按钮并排排列 */
+    position: absolute;
+    z-index: 10;
+}
+
+/* ⭐ 页面2 (保持不变) */
+#page2 {
+    background: black;
+    position: relative;
+    display: none;
+}
+
+/* ⭐ 新增：分裂按钮的基础样式 */
+.split-btn {
+    flex: 1;
+    /* 每个按钮平分 50% 的宽度 */
+    height: 100vh;
+    /* 高度铺满屏幕 */
+    background: none;
+    /* 去掉按钮自带背景 */
+    border: none;
+    /* 去掉按钮自带边框 */
+    padding: 0;
+    /* 去掉内边距 */
+    cursor: pointer;
+    /* 悬停显示手形 */
+    outline: none;
+    /* 去掉点击时的蓝色边框 */
+    display: flex;
+    /* 让图片在按钮内垂直居中 */
+    justify-content: center;
+    /* 水平居中图片 */
+    align-items: center;
+    /* ⭐⭐ 核心：垂直居中图片，上下自然露出白色背景 */
+    transition: filter 0.3s ease;
+    /* 增加悬停动画 */
+}
+
+/* ⭐ 新增：控制按钮内图片的大小和居中 */
+.split-btn img {
+    /* 由于图片是正方形的，为了确保在各种屏幕高度下都“上下留白”
+       我们将高度设置为屏幕高度的 80% (可以根据需要调整) */
+    height: 80vh;
+    /* 图片高度占屏幕高度的 80%，留出上下 10% 的白边 */
+    width: auto;
+    /* 宽度根据高度自适应维持正方形 */
+    max-width: 90%;
+    /* ⭐ 为了防止图片过宽超出半个屏幕，这里加个限制 */
+    display: block;
+    /* 消除图片底部空隙 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    /* 给图片加个阴影，看起来更精致 */
+    transition: transform 0.3s ease;
+    /* 增加悬停缩放动画 */
+}
+
+/* ⭐ 悬停反馈 (让用户知道它是可点的) */
+.split-btn:hover {
+    filter: brightness(1.1);
+    /* 悬停时稍微变亮 */
+}
+
+.split-btn:hover img {
+    transform: scale(1.03);
+    /* 图片稍微放大 */
+}
+
+/* 点击反馈 (增加打击感) */
+.split-btn:active img {
+    transform: scale(0.98);
+    /* 点击时稍微缩小 */
+}
+
+
+/* ⭐ 流星受击框容器：负责移动和点击 */
+.star-wrapper {
+    position: absolute;
+    padding: 20px;
+    /* 点击热区 */
+    cursor: pointer;
+    z-index: 5;
+    /* 动画现在挂在这里 */
+    animation: star-fall 2s linear forwards;
+}
+
+/* ☄️ 流星视觉线条 */
+.star-line {
+    width: 3px;
+    height: 80px;
+    background: linear-gradient(transparent, white);
+    transform: rotate(-45deg);
+    pointer-events: none;
+    /* 让点击穿透给父级 wrapper */
+}
+
+/* 动画定义 */
+@keyframes star-fall {
+    from {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(600px, 600px);
+        opacity: 0;
+    }
+}
+
+/* 表情样式 */
+.emoji {
+    position: absolute;
+    width: 80px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 100;
+}
+
+#page3 {
+    /* 使用深紫色到暗红色的渐变，营造暧昧氛围 */
+    background: linear-gradient(135deg, #1a0a1a 0%, #3d142d 50%, #1a0a1a 100%);
+    display: none;
+    z-index: 15;
+    /* 居中文字 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ⭐ 超大号粉色霓虹发光文字 */
+.mega-text {
+    color: #ff69b4;
+    /* 热力粉 */
+    font-size: 10vw;
+    /* 超大号 */
+    font-family: "Microsoft YaHei", "STKaiti", sans-serif;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+
+    /* 核心：多重霓虹发光效果 */
+    text-shadow:
+        0 0 10px #ff69b4,
+        0 0 20px #ff69b4,
+        0 0 40px #ff1493,
+        0 0 80px #ff1493;
+
+    /* 呼吸动画：让发光更有质感 */
+    animation: neon-glow 2.5s ease-in-out infinite;
+}
